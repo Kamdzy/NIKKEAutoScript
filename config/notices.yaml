@@ -62,7 +62,7 @@
     <b style="color:var(--red)">Cleaning up cannot undo data that has already leaked.</b> On a trusted device, change the passwords your browsers saved, sign out of active sessions and rotate developer tokens; for wallets, create a new seed phrase and move your assets to it.
 - id: notice_20260924
   date: 2026-09-24
-  title: Star the project on GitHub
+  title: '[Star the project on GitHub]'
   type: important
   pinned: true
   content: |
@@ -73,7 +73,7 @@
     For problems or feature requests, feel free to report them in <a href="https://github.com/megumiss/NIKKEAutoScript/issues" target="_blank">Issues</a>.
 - id: notice_history
   date: 2026-11-21
-  title: Update history
+  title: '[Update history]'
   type: info
   pinned: true
   items:
@@ -211,7 +211,7 @@
         <b>This story event uses new auto-push logic. Please report any issues.</b>
 - id: notice_20260918
   date: 2026-09-18
-  title: New virtual mouse control scheme
+  title: '[Fix for mouse clicks not working on PC]'
   type: info
   pinned: true
   content: |
