@@ -3,7 +3,6 @@ from functools import cached_property
 
 from module.base.decorator import del_cached_property
 from module.base.timer import Timer
-from module.base.utils import exec_file
 from module.exception import GameStuckError
 from module.handler.assets import CONFIRM_A
 from module.logger import logger
@@ -16,10 +15,6 @@ from module.ui.page import page_shop
 
 
 class RubbishShop(ShopBase):
-    @cached_property
-    def assets(self) -> dict:
-        return exec_file('./module/rubbish_shop/assets.py')
-
     # Kamdzy - skip empty/unmapped priority entries so an unconfigured priority
     # (default RUBBISH_SHOP_BONE_PRIORITY = "") or a typo doesn't blow up in
     # Product.__init__ with "unsupported operand type(s) for -: 'NoneType' and 'int'".

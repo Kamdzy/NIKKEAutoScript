@@ -120,6 +120,7 @@ PCClient:
   ScreenRotate: false
   CloseAutoHdr: true
   DisableVoice: false
+  AutoRestoreResolution: false
 Vdd:
   VddScreen: false
   VddType:
@@ -174,7 +175,6 @@ Optimization:
   OcrModelType:
     value: mobile
     option: [ mobile, server ]
-  OcrThreads: 10
   ClickRandomOffset: 5
   WhenTaskQueueEmpty:
     value: goto_main
@@ -236,7 +236,11 @@ GeneralShop:
   priority:
     value: 'GRATIS > CORE_DUST_CASE > ORNAMENT'
     type: priority
-    option: [ GRATIS, CORE_DUST_CASE, ORNAMENT ]
+    option: [ GRATIS, CORE_DUST_CASE, CORE_DUST, BATTLE_DATA_SET_CASE, BATTLE_DATA_SET, ORNAMENT ]
+  gemPriority:
+    value: ''
+    type: priority
+    option: [ CREDIT, CORE_DUST, CORE_DUST_CASE, CREDIT_CASE, BATTLE_DATA_SET_CASE, MID_QUALITY_MOLD, HIGH_QUALITY_TICKET ]
 ArenaShop:
   enable: false
   AutoFillCodeManual: false
@@ -306,9 +310,7 @@ OpponentSelection:
     value: 'Min'
     option: [ 'Max','Middle','Min' ]
 Conversation:
-  OnlyFavourite: false
   OnlyLogsNotMax: false
-  ForceConsultation: false
 BlaAuth:
   UserAgent:
     value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36'
@@ -482,16 +484,13 @@ Overclock:
     type: textarea
     mode: lines
 CampaignSettings:
-  ResourceRepository:
-    value: 'https://github.com/megumiss/NIKKEAutoScriptResource'
-    type: input
-    widget: combobox
-    suggestions:
-      - 'https://git.megumiss.top/megumiss/NIKKEAutoScriptResource'
-      - 'https://gitee.com/megumiss/NIKKEAutoScriptResource'
-      - 'https://github.com/megumiss/NIKKEAutoScriptResource'
+  Mode:
+    value: story
+    option: [ story, cleanup ]
+  AutoEx: true
   DebugMode: false
-  MissedEnemyScan: false
+CampaignCollectibleSettings:
+  DebugMode: false
 AutoTower:
   Enable:
     value: true

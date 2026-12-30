@@ -228,7 +228,7 @@
     },
     "AutoMainStory": {
       "name": "自动主线",
-      "help": "自动推进主线，支持普通/困难，全自动。"
+      "help": "自动推进主线，支持普通/困难/剧情，全自动。"
     },
     "AutoMainCollectible": {
       "name": "自动主线收集品",
@@ -491,6 +491,10 @@
     "DisableVoice": {
       "name": "禁用声音",
       "help": "脚本运行时自动禁用游戏进程声音，运行结束后会自动恢复；如果没有自动恢复，需要在系统任务栏中的音量合成器中手动开启"
+    },
+    "AutoRestoreResolution": {
+      "name": "结束时自动还原窗口大小",
+      "help": "开启后：脚本调整游戏分辨率前会记录原视窗模式下的位置与大小，任务队列清空或手动停止实例时自动恢复；全屏模式与“队列为空时关闭游戏”会自动跳过"
     }
   },
   "Vdd": {
@@ -601,10 +605,6 @@
       "help": "默认使用移动端模型，速度快，识别率稍低；服务端模型体积较大，速度很慢，识别率稍高",
       "mobile": "移动端",
       "server": "服务端"
-    },
-    "OcrThreads": {
-      "name": "OCR 线程数",
-      "help": "PaddleOCR 推理使用的 CPU 线程数。ARM64 设备如遇崩溃请改为 1"
     },
     "ClickRandomOffset": {
       "name": "点击随机偏移",
@@ -772,10 +772,24 @@
     },
     "priority": {
       "name": "优先购买",
-      "help": "不填写默认只购买免费物品，按从前到后的优先级购买",
+      "help": "不填写默认只购买免费物品，列表内商品按优先级使用免费或信用点购买",
       "GRATIS": "免费物品",
+      "CORE_DUST": "芯尘",
       "CORE_DUST_CASE": "芯尘盒",
+      "BATTLE_DATA_SET": "战斗数据辑",
+      "BATTLE_DATA_SET_CASE": "战斗数据辑盒",
       "ORNAMENT": "简介装饰品"
+    },
+    "gemPriority": {
+      "name": "钻石购买优先级",
+      "help": "不填写则不使用钻石，列表内商品按优先级购买",
+      "CREDIT": "信用点",
+      "CORE_DUST": "芯尘",
+      "CORE_DUST_CASE": "芯尘盒",
+      "CREDIT_CASE": "信用点盒",
+      "BATTLE_DATA_SET_CASE": "战斗数据辑盒",
+      "MID_QUALITY_MOLD": "中品质铸模",
+      "HIGH_QUALITY_TICKET": "高品质凭证"
     }
   },
   "ArenaShop": {
@@ -1016,17 +1030,9 @@
       "name": "咨询",
       "help": "自动选择正确的对话选项，准确率接近100%"
     },
-    "OnlyFavourite": {
-      "name": "只咨询收藏",
-      "help": ""
-    },
     "OnlyLogsNotMax": {
       "name": "只咨询日志未满",
-      "help": "只咨询咨询日志数量不够20的妮姬，建议同时开启只咨询收藏，可以用来补咨询日志"
-    },
-    "ForceConsultation": {
-      "name": "强制咨询",
-      "help": "忽略好感等级和日志数量进行咨询"
+      "help": "开启时优先咨询咨询日志数量不够20的妮姬；关闭时优先咨询好感或咨询日志任一未满的妮姬，之后仍会清理剩余次数"
     }
   },
   "BlaAuth": {
@@ -1419,17 +1425,29 @@
       "name": "推图设置",
       "help": ""
     },
-    "ResourceRepository": {
-      "name": "同步地址",
-      "help": "仅 Git 源同步时使用。"
+    "Mode": {
+      "name": "运行模式",
+      "help": "推图：从当前章节推进主线；补漏：打开章节弹窗统计当前难度全部章节，从低章节依次清理未完成的 EX 关和小怪。",
+      "story": "推图",
+      "cleanup": "补漏"
+    },
+    "AutoEx": {
+      "name": "自动 EX",
+      "help": "默认开启。开启后，推图和补漏会清理 EX 关；关闭后跳过 EX 关并继续规避。"
     },
     "DebugMode": {
       "name": "调试模式",
-      "help": "默认关闭。开启后保存每次推图的截图、事件记录和离线回放，用于排查问题。\n保存路径：log/campaign/<难度>_<章节>/runs/<时间戳>_<随机后缀>/\n任务结束后，打开该目录中的 index.html 查看回放。"
+      "help": "默认关闭。开启后保存每次推图的截图、事件记录和离线回放，用于排查问题。\n保存路径：log/campaign/runs/<时间戳>_<随机后缀>/（场景接管在 log/campaign/scenes/runs/）\n任务结束后，打开该目录中的 index.html 查看回放。"
+    }
+  },
+  "CampaignCollectibleSettings": {
+    "_info": {
+      "name": "收集品设置",
+      "help": ""
     },
-    "MissedEnemyScan": {
-      "name": "Boss 前遗漏补扫",
-      "help": "默认关闭。开启后，在 Boss 前检查章节敌人进度，并补扫当前区域的未覆盖道路以查找遗漏敌人。不是很稳定，不建议开启。"
+    "DebugMode": {
+      "name": "调试模式",
+      "help": "默认关闭。开启后保存每次推图的截图、事件记录和离线回放，用于排查问题。\n保存路径：log/campaign/runs/<时间戳>_<随机后缀>/（场景接管在 log/campaign/scenes/runs/）\n任务结束后，打开该目录中的 index.html 查看回放。"
     }
   },
   "AutoTower": {

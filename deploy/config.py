@@ -20,6 +20,7 @@ class ExecutionError(Exception):
 
 class ConfigModel:
     Repository: str = "https://github.com/Kamdzy/NIKKEAutoScript"
+    ResourceRepository: str = "https://github.com/megumiss/NIKKEAutoScriptResource"
     Branch: str = "master"
     GitExecutable: str = "./toolkit/Git/cmd/git.exe"
     GitProxy: Optional[str] = None
@@ -31,6 +32,7 @@ class ConfigModel:
     InstallDependencies: bool = True
     RequirementsFile: str = "requirements.txt"
     OcrDevice: str = "cpu"
+    OcrThreads: int = 10
     PaddleCuda: str = "auto"
     OcrSidecar: bool = False
 

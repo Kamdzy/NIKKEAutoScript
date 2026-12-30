@@ -7,7 +7,6 @@
     "Optimization": {
       "AutoRedCircle": false,
       "OcrModelType": "mobile",
-      "OcrThreads": 10,
       "ClickRandomOffset": 5,
       "WhenTaskQueueEmpty": "goto_main",
       "ScriptPath": null
@@ -82,7 +81,8 @@
       "GameResolutionCompat": true,
       "ScreenRotate": false,
       "CloseAutoHdr": true,
-      "DisableVoice": false
+      "DisableVoice": false,
+      "AutoRestoreResolution": false
     },
     "Vdd": {
       "VddScreen": false,
@@ -256,9 +256,7 @@
       "MonthlyTime": "04:00"
     },
     "Conversation": {
-      "OnlyFavourite": false,
-      "OnlyLogsNotMax": false,
-      "ForceConsultation": false
+      "OnlyLogsNotMax": false
     },
     "Storage": {
       "Storage": {}
@@ -278,7 +276,8 @@
     },
     "GeneralShop": {
       "enable": true,
-      "priority": "GRATIS > CORE_DUST_CASE > ORNAMENT"
+      "priority": "GRATIS > CORE_DUST_CASE > ORNAMENT",
+      "gemPriority": null
     },
     "BodyLabelShop": {
       "enable": false,
@@ -936,19 +935,17 @@
   },
   "AutoMainStory": {
     "CampaignSettings": {
-      "ResourceRepository": "https://github.com/megumiss/NIKKEAutoScriptResource",
-      "DebugMode": false,
-      "MissedEnemyScan": false
+      "Mode": "story",
+      "AutoEx": true,
+      "DebugMode": false
     },
     "Storage": {
       "Storage": {}
     }
   },
   "AutoMainCollectible": {
-    "CampaignSettings": {
-      "ResourceRepository": "https://github.com/megumiss/NIKKEAutoScriptResource",
-      "DebugMode": false,
-      "MissedEnemyScan": false
+    "CampaignCollectibleSettings": {
+      "DebugMode": false
     },
     "Storage": {
       "Storage": {}

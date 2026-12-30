@@ -37,6 +37,11 @@ Deploy:
     # [Gitee] Use 'https://gitee.com/megumiss/NIKKEAutoScript', may require login
     # [Other] Use 'https://github.com/Kamdzy/NIKKEAutoScript'
     Repository: https://github.com/Kamdzy/NIKKEAutoScript
+    # URL of NikkeAutoScript resource repository (campaign maps, models, lost-sector assets)
+    # [CN user] Use 'https://git.megumiss.top/megumiss/NIKKEAutoScriptResource' for faster and more stable download
+    # [Gitee] Use 'https://gitee.com/megumiss/NIKKEAutoScriptResource', may require login
+    # [Other] Use 'https://github.com/megumiss/NIKKEAutoScriptResource'
+    ResourceRepository: https://github.com/megumiss/NIKKEAutoScriptResource
     # Branch of NKAS
     # [Developer] Use 'dev', 'app', etc, to try new features
     # [Other] Use 'master', the stable branch
@@ -81,6 +86,10 @@ Deploy:
     # 'gpu' requires an NVIDIA GPU with driver CUDA >= 11.8; the paddle package is swapped automatically at startup
     # [In most cases] Use 'cpu'
     OcrDevice: cpu
+    # CPU threads used by PaddleOCR inference, shared by all instances; restart the backend after changing it
+    # Set to 1 on ARM64 devices if crashes occur
+    # [In most cases] Use 10
+    OcrThreads: 10
     # After changing this setting, fully exit and relaunch nkas.exe to install dependencies.
     # Restarting from the Web UI is not sufficient.
     # CUDA variant of paddlepaddle-gpu, used only when OcrDevice is 'gpu'

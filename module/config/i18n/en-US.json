@@ -228,7 +228,7 @@
     },
     "AutoMainStory": {
       "name": "Auto Campaign",
-      "help": "Automatically progresses through the campaign on Normal or Hard difficulty."
+      "help": "Automatically progresses through the campaign on Normal, Hard, or Story difficulty."
     },
     "AutoMainCollectible": {
       "name": "Auto Main Story Collectibles",
@@ -491,6 +491,10 @@
     "DisableVoice": {
       "name": "Disable Voice",
       "help": "Automatically mute the game process while the script is running and restore it after completion. If it does not restore automatically, you will need to re-enable it manually in the system volume mixer on the taskbar."
+    },
+    "AutoRestoreResolution": {
+      "name": "Auto restore window size on stop",
+      "help": "When enabled, saves the original windowed game size and position before resizing and automatically restores them when the task queue finishes or the instance is stopped. Skipped for fullscreen mode and when closing the game on idle."
     }
   },
   "Vdd": {
@@ -601,10 +605,6 @@
       "help": "Mobile model (default): fast, slightly lower accuracy; Server model: larger, slower, slightly more accurate",
       "mobile": "Mobile",
       "server": "Server"
-    },
-    "OcrThreads": {
-      "name": "OCR Threads",
-      "help": "CPU threads used by PaddleOCR inference. Set to 1 on ARM64 devices if crashes occur"
     },
     "ClickRandomOffset": {
       "name": "Random click offset",
@@ -772,10 +772,24 @@
     },
     "priority": {
       "name": "Purchase Priority",
-      "help": "If empty, only free items will be bought. Items are bought in priority order.",
+      "help": "If empty, only free items will be bought. Selected items are bought for free or with credits in priority order.",
       "GRATIS": "GRATIS",
+      "CORE_DUST": "Core Dust",
       "CORE_DUST_CASE": "CORE_DUST_CASE",
+      "BATTLE_DATA_SET": "Battle Data Set",
+      "BATTLE_DATA_SET_CASE": "BATTLE_DATA_SET_CASE",
       "ORNAMENT": "ORNAMENT"
+    },
+    "gemPriority": {
+      "name": "Gem Purchase Priority",
+      "help": "If empty, no gems will be spent. Selected items are bought in priority order.",
+      "CREDIT": "Credit",
+      "CORE_DUST": "Core Dust",
+      "CORE_DUST_CASE": "CORE_DUST_CASE",
+      "CREDIT_CASE": "CREDIT_CASE",
+      "BATTLE_DATA_SET_CASE": "BATTLE_DATA_SET_CASE",
+      "MID_QUALITY_MOLD": "Mid-Quality Mold",
+      "HIGH_QUALITY_TICKET": "High-Quality Ticket"
     }
   },
   "ArenaShop": {
@@ -1016,17 +1030,9 @@
       "name": "Conversation",
       "help": "Automatically choose the correct dialog options with near-100% accuracy(Only zh-CN)"
     },
-    "OnlyFavourite": {
-      "name": "Only converse with favorites",
-      "help": ""
-    },
     "OnlyLogsNotMax": {
       "name": "Only converse when logs are not full",
-      "help": "Only converse with NIKKE whose conversation logs are under 20. Recommend enabling 'Only converse with favorites' as well"
-    },
-    "ForceConsultation": {
-      "name": "Force consultation",
-      "help": "Converse regardless of bond rank and log count"
+      "help": "Prioritize NIKKE whose conversation logs are under 20 when enabled, or NIKKE with unfilled bond rank or logs when disabled; remaining opportunities are cleared afterward"
     }
   },
   "BlaAuth": {
@@ -1419,17 +1425,29 @@
       "name": "Campaign settings",
       "help": ""
     },
-    "ResourceRepository": {
-      "name": "Sync URL",
-      "help": "Used only when syncing from Git."
+    "Mode": {
+      "name": "Run mode",
+      "help": "Campaign advances the main story from the current chapter. Cleanup scans all chapters of the current difficulty in the chapter dialog, then clears unfinished EX stages and mobs from the lowest chapter upward.",
+      "story": "Campaign",
+      "cleanup": "Cleanup"
+    },
+    "AutoEx": {
+      "name": "Auto EX",
+      "help": "Enabled by default. Campaign and Cleanup clear EX stages when enabled; when disabled, EX stages are skipped and avoided."
     },
     "DebugMode": {
       "name": "Debug mode",
-      "help": "Off by default. Save screenshots, events and offline replays for each campaign run to help diagnose issues.\nSave location: log/campaign/<difficulty>_<chapter>/runs/<timestamp>_<random-suffix>/\nAfter the task ends, open index.html in that folder to view the replay."
+      "help": "Off by default. Save screenshots, events and offline replays for each campaign run to help diagnose issues.\nSave location: log/campaign/runs/<timestamp>_<random-suffix>/ (scene handoff in log/campaign/scenes/runs/)\nAfter the task ends, open index.html in that folder to view the replay."
+    }
+  },
+  "CampaignCollectibleSettings": {
+    "_info": {
+      "name": "Collectible settings",
+      "help": ""
     },
-    "MissedEnemyScan": {
-      "name": "Missed-enemy scan before Boss",
-      "help": "Off by default. Check chapter enemy progress and scan unobserved roads in the current area for missed enemies before fighting the Boss. This feature is not very stable; enabling it is not recommended."
+    "DebugMode": {
+      "name": "Debug mode",
+      "help": "Off by default. Save screenshots, events and offline replays for each campaign run to help diagnose issues.\nSave location: log/campaign/runs/<timestamp>_<random-suffix>/ (scene handoff in log/campaign/scenes/runs/)\nAfter the task ends, open index.html in that folder to view the replay."
     }
   },
   "AutoTower": {

@@ -18,7 +18,6 @@ COMMUNICATE_QUICKLY = Button(area={'zh-CN': (472, 952, 580, 988), 'en-US': (458,
 # Kamdzy - en-US DETAIL_CHECK: blue Attributes button, template PNG stored with R/B swapped
 # to align with NKAS's BGR-ordered runtime screenshots. Color also R/B-swapped for the same reason.
 DETAIL_CHECK = Button(area={'zh-CN': (514, 1173, 621, 1197), 'en-US': (526, 1180, 612, 1191)}, color={'zh-CN': (254, 141, 129), 'en-US': (249, 167, 158)}, button={'zh-CN': (514, 1173, 621, 1197), 'en-US': (526, 1180, 612, 1191)}, file={'zh-CN': './assets/zh-CN/conversation/DETAIL_CHECK.png', 'en-US': './assets/en-US/conversation/DETAIL_CHECK.png'})
-FAVOURITE = Button(area={'zh-CN': (52, 663, 95, 705), 'en-US': (52, 663, 95, 705)}, color={'zh-CN': (252, 91, 76), 'en-US': (252, 91, 76)}, button={'zh-CN': (52, 663, 95, 705), 'en-US': (52, 663, 95, 705)}, file={'zh-CN': './assets/zh-CN/conversation/FAVOURITE.png', 'en-US': './assets/zh-CN/conversation/FAVOURITE.png'})
 FAVOURITE_CHECK = Button(area={'zh-CN': (134, 371, 159, 400), 'en-US': (134, 371, 159, 400)}, color={'zh-CN': (254, 83, 69), 'en-US': (254, 83, 69)}, button={'zh-CN': (134, 371, 159, 400), 'en-US': (134, 371, 159, 400)}, file={'zh-CN': './assets/zh-CN/conversation/FAVOURITE_CHECK.png', 'en-US': './assets/zh-CN/conversation/FAVOURITE_CHECK.png'})
 # Kamdzy - en-US Gift button is BLUE (default) not orange. Stored color is R/B-swapped from
 # the RGB value because NKAS runtime treats self.device.image as BGR-ordered (see load_image

@@ -57,6 +57,7 @@ class GeneratedConfig:
     PCClient_ScreenRotate = False
     PCClient_CloseAutoHdr = True
     PCClient_DisableVoice = False
+    PCClient_AutoRestoreResolution = False
 
     # Group `Vdd`
     Vdd_VddScreen = False
@@ -81,7 +82,6 @@ class GeneratedConfig:
     # Group `Optimization`
     Optimization_AutoRedCircle = False
     Optimization_OcrModelType = 'mobile'  # mobile, server
-    Optimization_OcrThreads = 10
     Optimization_ClickRandomOffset = 5
     Optimization_WhenTaskQueueEmpty = 'goto_main'  # stay_there, goto_main, close_game, run_script
     Optimization_ScriptPath = None
@@ -120,7 +120,8 @@ class GeneratedConfig:
 
     # Group `GeneralShop`
     GeneralShop_enable = True
-    GeneralShop_priority = 'GRATIS > CORE_DUST_CASE > ORNAMENT'  # GRATIS, CORE_DUST_CASE, ORNAMENT
+    GeneralShop_priority = 'GRATIS > CORE_DUST_CASE > ORNAMENT'  # GRATIS, CORE_DUST_CASE, BATTLE_DATA_SET_CASE, ORNAMENT
+    GeneralShop_gemPriority = None  # CORE_DUST_CASE, CREDIT_CASE, BATTLE_DATA_SET_CASE
 
     # Group `ArenaShop`
     ArenaShop_enable = False
@@ -168,9 +169,7 @@ class GeneratedConfig:
     OpponentSelection_SelectionStrategy = 'Min'  # Max, Middle, Min
 
     # Group `Conversation`
-    Conversation_OnlyFavourite = False
     Conversation_OnlyLogsNotMax = False
-    Conversation_ForceConsultation = False
 
     # Group `BlaAuth`
     BlaAuth_UserAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36'
@@ -250,9 +249,12 @@ class GeneratedConfig:
     Overclock_ModifierList = 'ENEMY_WEAPON_UP_3\nENEMY_ARMOR_UP_3\nENEMY_VITALS_UP_3\nNO_RECYCLING\nAGGRESSIVE_TACTICS\nRUSH_HOUR_3\nRELEVANT_PERSONNEL_ONLY'
 
     # Group `CampaignSettings`
-    CampaignSettings_ResourceRepository = 'https://github.com/megumiss/NIKKEAutoScriptResource'
+    CampaignSettings_Mode = 'story'  # story, cleanup
+    CampaignSettings_AutoEx = True
     CampaignSettings_DebugMode = False
-    CampaignSettings_MissedEnemyScan = False
+
+    # Group `CampaignCollectibleSettings`
+    CampaignCollectibleSettings_DebugMode = False
 
     # Group `AutoTower`
     AutoTower_Enable = True

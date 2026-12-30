@@ -31,10 +31,6 @@
           "server"
         ]
       },
-      "OcrThreads": {
-        "type": "input",
-        "value": 10
-      },
       "ClickRandomOffset": {
         "type": "input",
         "value": 5
@@ -391,6 +387,10 @@
         "value": true
       },
       "DisableVoice": {
+        "type": "checkbox",
+        "value": false
+      },
+      "AutoRestoreResolution": {
         "type": "checkbox",
         "value": false
       }
@@ -1131,15 +1131,7 @@
       }
     },
     "Conversation": {
-      "OnlyFavourite": {
-        "type": "checkbox",
-        "value": false
-      },
       "OnlyLogsNotMax": {
-        "type": "checkbox",
-        "value": false
-      },
-      "ForceConsultation": {
         "type": "checkbox",
         "value": false
       }
@@ -1225,7 +1217,23 @@
         "option": [
           "GRATIS",
           "CORE_DUST_CASE",
+          "CORE_DUST",
+          "BATTLE_DATA_SET_CASE",
+          "BATTLE_DATA_SET",
           "ORNAMENT"
+        ]
+      },
+      "gemPriority": {
+        "type": "priority",
+        "value": "",
+        "option": [
+          "CREDIT",
+          "CORE_DUST",
+          "CORE_DUST_CASE",
+          "CREDIT_CASE",
+          "BATTLE_DATA_SET_CASE",
+          "MID_QUALITY_MOLD",
+          "HIGH_QUALITY_TICKET"
         ]
       }
     },
@@ -4095,21 +4103,19 @@
   },
   "AutoMainStory": {
     "CampaignSettings": {
-      "ResourceRepository": {
-        "type": "input",
-        "value": "https://github.com/megumiss/NIKKEAutoScriptResource",
-        "widget": "combobox",
-        "suggestions": [
-          "https://git.megumiss.top/megumiss/NIKKEAutoScriptResource",
-          "https://gitee.com/megumiss/NIKKEAutoScriptResource",
-          "https://github.com/megumiss/NIKKEAutoScriptResource"
+      "Mode": {
+        "type": "select",
+        "value": "story",
+        "option": [
+          "story",
+          "cleanup"
         ]
       },
-      "DebugMode": {
+      "AutoEx": {
         "type": "checkbox",
-        "value": false
+        "value": true
       },
-      "MissedEnemyScan": {
+      "DebugMode": {
         "type": "checkbox",
         "value": false
       }
@@ -4124,22 +4130,8 @@
     }
   },
   "AutoMainCollectible": {
-    "CampaignSettings": {
-      "ResourceRepository": {
-        "type": "input",
-        "value": "https://github.com/megumiss/NIKKEAutoScriptResource",
-        "widget": "combobox",
-        "suggestions": [
-          "https://git.megumiss.top/megumiss/NIKKEAutoScriptResource",
-          "https://gitee.com/megumiss/NIKKEAutoScriptResource",
-          "https://github.com/megumiss/NIKKEAutoScriptResource"
-        ]
-      },
+    "CampaignCollectibleSettings": {
       "DebugMode": {
-        "type": "checkbox",
-        "value": false
-      },
-      "MissedEnemyScan": {
         "type": "checkbox",
         "value": false
       }
