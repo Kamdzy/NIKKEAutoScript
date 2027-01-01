@@ -341,8 +341,9 @@
     },
     "ScreenshotMethod": {
       "name": "Screenshot Method",
-      "help": "",
+      "help": "DroidCast: Fast DroidCast-based capture. Native (ScreenCapture): uses the Android 17 (API 37+) system ScreenCapture API with lossless output, for Android 17 devices where DroidCast fails. ADB: uses the system screencap command, high compatibility but slower.",
       "DroidCast": "DroidCast",
+      "ScreenCapture": "Native (ScreenCapture)",
       "ADB": "ADB (screencap)"
     },
     "ControlMethod": {
@@ -621,6 +622,10 @@
     "ScriptPath": {
       "name": "Script to run after queue clears",
       "help": "Relative path of the script file. Windows supports .bat/.ps1/.exe; Linux supports .sh. Relative paths are based on the script's root directory. Preset scripts are located in scripts\\windows.For example, if you want to lock the screen after execution, you can enter: scripts\\windows\\lock.bat."
+    },
+    "SaveDebugScreenshot": {
+      "name": "Save debug screenshots",
+      "help": "Asynchronously saves all game screenshots as PNG files to log/debug_screenshot/<instance>/ for troubleshooting recognition and flow issues. Produces many files and uses significant disk space; enable only when investigating issues. Takes effect on the next task."
     }
   },
   "Log": {
@@ -774,10 +779,10 @@
       "name": "Purchase Priority",
       "help": "If empty, only free items will be bought. Selected items are bought for free or with credits in priority order.",
       "GRATIS": "GRATIS",
-      "CORE_DUST": "Core Dust",
       "CORE_DUST_CASE": "CORE_DUST_CASE",
-      "BATTLE_DATA_SET": "Battle Data Set",
+      "CORE_DUST": "Core Dust",
       "BATTLE_DATA_SET_CASE": "BATTLE_DATA_SET_CASE",
+      "BATTLE_DATA_SET": "Battle Data Set",
       "ORNAMENT": "ORNAMENT"
     },
     "gemPriority": {
@@ -1139,8 +1144,8 @@
     "Event": {
       "name": "Current Event",
       "help": "",
-      "event_20261203": "A.C.P.U.! HO HO HOLD IT!",
-      "event_20261119": "SKY ON THE ROCK"
+      "event_20261231": "FAIRY TALES END",
+      "event_20261203": "A.C.P.U.! HO HO HOLD IT!"
     },
     "ManualStage": {
       "name": "Manual stage selection",

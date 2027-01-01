@@ -9,7 +9,8 @@
       "OcrModelType": "mobile",
       "ClickRandomOffset": 5,
       "WhenTaskQueueEmpty": "goto_main",
-      "ScriptPath": null
+      "ScriptPath": null,
+      "SaveDebugScreenshot": false
     },
     "Log": {
       "RetentionDays": 30
